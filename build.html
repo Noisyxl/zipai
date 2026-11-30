@@ -305,7 +305,7 @@ body[data-view="chat"] .nmini,body:not([data-view]) .nmini{bottom:150px}
 #map{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 #map .zmap{width:100%;height:100%}
 .mapside{display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto;padding:6px 2px}
-.mapside h2{margin:0;font-size:62px;line-height:.95;letter-spacing:-.05em;font-weight:800}.mapside h2 b{color:var(--ok)}
+.mapside h2{margin:0;font-size:46px;line-height:.95;letter-spacing:-.05em;font-weight:800}.mapside h2 b{color:var(--ok)}
 .mapside .lead{margin:0;color:var(--muted);font-size:18px}
 .mapinfo{border:1px solid #4a3f33;border-radius:24px;background:linear-gradient(165deg,#241d17,#17120e);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
 .mapinfo .top{display:flex;gap:14px;align-items:center}
@@ -327,27 +327,29 @@ body[data-view="chat"] .nmini,body:not([data-view]) .nmini{bottom:150px}
 .tomap{margin:0 auto 20px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer;border-radius:999px;padding:10px 18px 10px 10px}
 .tomap b{background:var(--ok);color:#06210f;border-radius:999px;padding:3px 10px;font-size:12.5px}
 .tomap:hover{border-color:var(--ok)}.tomap span{color:var(--ok)}
-@media (max-width:1100px){.mapsec{height:auto;grid-template-columns:minmax(0,1fr);padding:14px}.mapside{order:-1;overflow:visible}.mapside h2{font-size:40px}.mapscroll{overflow-x:auto;display:block;padding:6px}#map{display:block;min-width:1100px;height:auto}#map .zmap{height:auto}}
+@media (max-width:1100px){.mapsec{height:auto;grid-template-columns:minmax(0,1fr);padding:14px}.mapside{order:-1;overflow:visible}.mapside h2{font-size:40px}.mapscroll{overflow-x:auto;display:block;padding:6px}#map{display:block;min-width:1000px;height:auto}#map .zmap{height:auto}}
 .zmap{display:block;width:100%;height:auto;font-family:"Inter","Bricolage Grotesque",system-ui,sans-serif}
-.zmap .paidbg{fill:#f3d9d3;fill-opacity:.55}.zmap .freebg{fill:#dcefdc;fill-opacity:.6}
-.zmap .grid{stroke:#161412;stroke-opacity:.13;stroke-dasharray:2 7;fill:none}.zmap .grid.v{stroke-opacity:.3;stroke-dasharray:3 8}
-.zmap .axis{stroke:#161412;stroke-width:3.4;fill:none}
-.zmap .axl{fill:#161412;font-size:30px;font-weight:800;letter-spacing:-.02em}
-.zmap .tick{fill:#8a8378;font-size:18px;font-weight:600}
-.zmap .zt{font-size:24px;font-weight:800;letter-spacing:-.01em}.zmap .ok{fill:#17834a}.zmap .hot{fill:#cf2f2f}
-.zmap .cap{fill:#9a9388;font-size:21px;font-weight:600}.zmap .cap.ok{fill:#17834a}.zmap .cap.hot{fill:#cf2f2f}
-.zmap .big{fill:#161412;font-size:92px;font-weight:800;letter-spacing:-.05em;opacity:.8}.zmap .strike{stroke:#e5263d;stroke-width:9;stroke-linecap:round}
-.zmap .st1{fill:none;stroke:#e5263d;stroke-width:5.5}.zmap .st2{fill:none;stroke:#e5263d;stroke-width:1.8}
-.zmap .stamp{fill:#e5263d;font-size:58px;font-weight:800;letter-spacing:-.02em}
-.zmap .tile{fill:#fff;stroke:#161412;stroke-opacity:.07}
-.zmap .nm{fill:#161412;font-size:19px;font-weight:700;letter-spacing:-.02em}
-.zmap .sb{fill:#8a8378;font-size:15.5px;font-weight:500}.zmap .fr .sb{fill:#17834a}
-.zmap .arr{fill:none;stroke:#d99a16;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1 9}
+.zmap .ttl{fill:#161412;font-size:66px;font-weight:800;letter-spacing:-.04em}
+.zmap .grid{stroke:#161412;stroke-opacity:.16;stroke-dasharray:2 6;fill:none}.zmap .grid.v{stroke-opacity:.3}
+.zmap .axis{stroke:#161412;stroke-width:2.6;fill:none}
+.zmap .tick{fill:#5d574f;font-size:24px;font-weight:500}
+.zmap .zt{font-size:27px;font-weight:700}.zmap .ok{fill:#17834a}.zmap .hot{fill:#cf2f2f}
+.zmap .cap{fill:#8a8378;font-size:19px;font-weight:600}
+.zmap .tile{fill:#fff;stroke:#161412;stroke-opacity:.06;transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.zmap .ring{fill:none;stroke:#f0a818;stroke-width:0;opacity:0;transition:opacity .25s,stroke-width .25s}
+.zmap .nm{fill:#161412;font-size:21px;font-weight:700;letter-spacing:-.01em}.zmap .nm.sm{font-size:18px;font-weight:600}
+.zmap .arr{pointer-events:none;fill:none;stroke:#e8a016;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 7.5;opacity:.85;transition:opacity .25s,stroke-width .25s}
 .zmap .nd{cursor:pointer;outline:none;transition:opacity .25s}
-.zmap .tile{transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
-.zmap .nd:hover .tile,.zmap .nd:focus-visible .tile,.zmap .nd.on .tile{transform:scale(1.14)}
-.zmap .nd.on .tile{stroke:#d99a16;stroke-opacity:1;stroke-width:5}.zmap .nd:focus-visible .tile{stroke:#e5263d;stroke-opacity:1;stroke-width:5}
-.zmap.filter .nd:not(.keep){opacity:.18}.zmap.picked .arr.base{opacity:.25}
+.zmap .nd:hover .tile,.zmap .nd:focus-visible .tile,.zmap .nd.on .tile{transform:scale(1.12)}
+.zmap .nd:hover .ring,.zmap .nd:focus-visible .ring{opacity:.55;stroke-width:4}
+.zmap .nd.on .ring{opacity:1;stroke-width:5;filter:drop-shadow(0 0 9px #ffb21f)}
+.zmap .nd:hover .nm{text-decoration:underline;text-decoration-thickness:2px}
+.zmap.filter .nd:not(.keep){opacity:.2}.zmap.filter .arr{opacity:.12}
+.zmap.picked .arr.base,.zmap.hov .arr.base{opacity:.14}
+.zmap .arr.base.lit{opacity:1;stroke-width:4;filter:drop-shadow(0 0 5px #ffb21f)}
+.zmap #marr .arr{opacity:1;stroke-width:4.6;filter:drop-shadow(0 0 7px #ffb21f)}
+@media (prefers-reduced-motion:no-preference){.zmap .arr{animation:mflow 1s linear infinite}.zmap .nd.on .ring{animation:mpulse 1.6s ease-in-out infinite}
+@keyframes mflow{to{stroke-dashoffset:-17}}@keyframes mpulse{50%{stroke-width:9;opacity:.55}}}
 /* Desktop: a thicker top bar and a louder follow card. */
 @media (min-width:900px){
   header{padding:18px 30px;gap:16px}
@@ -382,7 +384,7 @@ body[data-view="chat"] .nmini,body:not([data-view]) .nmini{bottom:150px}
 
 <main id="main"><div class="glow" aria-hidden="true"></div><div class="col" id="chatcol">
   <section class="hello" id="hello">
-    <button class="tomap" id="tomap" type="button"><b>New</b> The $0 map: 36 free AIs on one screen <span aria-hidden="true">&#8594;</span></button>
+    <button class="tomap" id="tomap" type="button"><b>New</b> The $0 map: paid AI and the free way in, on one screen <span aria-hidden="true">&#8594;</span></button>
     <h1>What are you done <em>paying for?</em></h1>
     <p class="sub">Their big plans cost $200 a month. Pick one, then ask the same thing here for $0.</p>
     <div class="stage" id="stage"><div class="floor" aria-hidden="true"></div><div class="cards" id="cards" role="group" aria-label="What you are replacing"></div></div>
@@ -394,11 +396,11 @@ body[data-view="chat"] .nmini,body:not([data-view]) .nmini{bottom:150px}
 <section class="mapsec" id="mapsec" aria-labelledby="maph" hidden>
   <div class="mapscroll"><div id="map"></div></div>
   <aside class="mapside">
-    <h2 id="maph">Which AI is actually <b>free?</b></h2>
-    <p class="lead">36 ways to get it for $0, next to the models people pay for. Higher is smarter. Click any logo.</p>
+    <h2 id="maph">Paid on the right. <b>$0</b> on the left.</h2>
+    <p class="lead">Every arrow starts at a model people pay for and lands where the same job costs $0. Higher is smarter. Click any logo.</p>
     <div class="chips" id="mchips" role="group" aria-label="Filter the map"><button type="button" data-mf="all" aria-pressed="true">Everything</button><button type="button" data-mf="free">Only $0</button><button type="button" data-mf="0">Open a chat</button><button type="button" data-mf="1">Free API key</button><button type="button" data-mf="2">Run at home</button><button type="button" data-mf="3">Paid</button></div>
     <div class="mapinfo" id="mapinfo" aria-live="polite"></div>
-    <p class="mapnote"><span class="lg"><i></i> where the same job costs $0, our pick</span>Scored models sit at their Artificial Analysis index. The green band has no public scores, so it is not ranked. Prices: OpenRouter list price per 1M output tokens, 30 Nov 2026. Free tiers have rate limits. Logos belong to their owners.</p>
+    <p class="mapnote"><span class="lg"><i></i> where the same job costs $0, our pick</span>Models in the chart sit at their Artificial Analysis index. The row under the axis has no public scores, so it is not ranked. Prices: OpenRouter list price per 1M output tokens, 30 Nov 2026. Free tiers have rate limits. Logos belong to their owners.</p>
   </aside>
 </section>
 <div class="page" id="page" hidden></div>
@@ -610,7 +612,7 @@ function mapInfo(id){ const p=MAP_PAID.find(n=>n[0]===id), f=MAP_FREE.find(n=>n[
       <div class="say"><p>${esc(f[6])}</p></div><a class="cta" href="${f[7]}" target="_blank" rel="noopener">Open it for $0</a>`; }
   else h=`<div class="top">${ic("cube")}<h3>Click a model</h3></div>
       <div class="nums"><div><b><s>$40</s></b><span>top price per 1M output tokens</span></div><div><b class="ok">54.1</b><span>best index you get for $0</span></div></div>
-      <div class="say"><p>Pick a paid model to see what it costs and where the same job costs $0. Pick a green one to open it. The yellow arrows start at the three models from the cards above.</p></div><span></span>`;
+      <div class="say"><p>Pick a paid model to see what it costs and where the same job costs $0. Pick a green one to open it. Each yellow arrow starts at a paid model and lands on our free pick for it.</p></div><span></span>`;
   $("#mapinfo").innerHTML=h; }
 function mapPick(id,scroll){ mapSel=id; zmap.querySelectorAll(".nd").forEach(n=>n.classList.toggle("on",n.dataset.id===id));
   const p=MAP_PAID.find(n=>n[0]===id); zmap.classList.toggle("picked",!!p);
@@ -623,6 +625,8 @@ $("#mchips").addEventListener("click",e=>{const b=e.target.closest("[data-mf]");
   document.querySelectorAll("#mchips button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   zmap.classList.toggle("filter",f!=="all"); zmap.querySelectorAll(".nd").forEach(n=>n.classList.toggle("keep",f==="free"?n.classList.contains("fr"):n.dataset.z===f)); });
 $("#tomap").addEventListener("click",()=>{go("map");mapPick(pick.id==="gpt"?"astra":pick.id);});
+zmap.addEventListener("pointerover",e=>{const n=e.target.closest(".nd"); zmap.querySelectorAll(".arr.base").forEach(a=>a.classList.toggle("lit",!!n&&(a.dataset.from===n.dataset.id||MAP_ARROWS.some(x=>x[0]===a.dataset.from&&x[1]===n.dataset.id)))); zmap.classList.toggle("hov",!!n&&!!zmap.querySelector(".arr.base.lit"));});
+zmap.addEventListener("pointerleave",()=>{zmap.classList.remove("hov");zmap.querySelectorAll(".arr.lit").forEach(a=>a.classList.remove("lit"));});
 mapInfo(null);
 drawPick();
 current=here();show(current);
