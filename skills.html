@@ -297,6 +297,51 @@ body[data-view="chat"] .nmini,body:not([data-view]) .nmini{bottom:150px}
   .swap span{display:none}.swap{padding:5px}
 }
 @media (prefers-reduced-motion:reduce){.nav::before,.nbtn,.nmini{animation:none}.nudge{transition:none}.card,.row,.pack,.tile{animation:none;transition:none}.dots i{animation:none}}
+
+/* the $0 map on the home page */
+.tomap{margin:22px auto 0;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer}
+.tomap:hover{color:var(--ink)}.tomap span{display:inline-block;animation:bob 1.6s ease-in-out infinite;color:var(--accent)}
+@keyframes bob{50%{transform:translateY(5px)}}
+.mapsec{max-width:1480px;margin:0 auto;padding:70px 28px 90px;position:relative}
+.mapsec[hidden]{display:none}
+.maphead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.maphead h2{margin:0;font-size:clamp(40px,5.6vw,80px);line-height:.95;letter-spacing:-.05em;font-weight:800}
+.maphead h2 s{color:var(--muted);text-decoration-color:var(--accent);text-decoration-thickness:.07em}.maphead h2 b{color:var(--ok)}
+.maphead p{margin:14px 0 0;color:var(--muted);font-size:19px;max-width:60ch}
+.mapbox{position:relative}
+.mapscroll{border-radius:22px;background:#f6f1e8;box-shadow:0 60px 90px -50px #000,0 0 0 1px rgba(255,255,255,.14);overflow-x:auto;padding:6px}
+.mapinfo{position:sticky;top:10px;z-index:3;margin-bottom:14px;border:1px solid #4a3f33;border-radius:24px;background:linear-gradient(165deg,#241d17,#17120e);padding:16px 20px;display:grid;grid-template-columns:minmax(220px,auto) auto minmax(0,1fr) auto;gap:20px;align-items:center;min-height:118px;box-shadow:0 30px 50px -30px #000,inset 0 1px 0 rgba(255,255,255,.1)}
+.mapinfo .top{display:flex;gap:14px;align-items:center}
+.mapinfo h3{margin:0;font-size:26px;letter-spacing:-.03em;line-height:1.05;font-weight:800}
+.mapinfo .nums{display:grid;grid-template-columns:150px 150px;gap:10px}
+.mapinfo .nums div{border:1px solid var(--line);border-radius:14px;padding:12px}
+.mapinfo .nums b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.mapinfo .nums b.ok{color:var(--ok)}.mapinfo .nums b s{color:var(--muted);text-decoration-color:var(--accent)}
+.mapinfo .nums span{font-size:12.5px;color:var(--muted)}
+.mapinfo p{margin:0;color:var(--muted);font-size:15.5px}
+.mapinfo .swapto{border:1px dashed #ffc94d;border-radius:16px;padding:10px 14px;display:grid;gap:3px}
+.mapinfo .swapto small{font-family:var(--mono);font-size:11.5px;color:#ffc94d}
+.mapinfo .swapto b{font-size:18px}
+.mapinfo .cta{justify-content:center;white-space:nowrap;font-size:16px;padding:13px 22px}.mapinfo .say{display:grid;gap:4px}
+.mapnote{margin:16px 4px 0;color:var(--muted);font-size:13px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.mapnote .lg{display:inline-flex;align-items:center;gap:10px;color:#e8b339;font-weight:600}
+.mapnote .lg i{width:38px;border-top:3px solid #e8b339}
+@media (max-width:1100px){.mapinfo{position:static;grid-template-columns:minmax(0,1fr);gap:12px}.mapinfo .nums{grid-template-columns:1fr 1fr}#map{min-width:980px}.mapsec{padding:40px 14px 60px}}
+.zmap{display:block;width:100%;height:auto;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.zmap .axis{stroke:#161412;stroke-width:2.6;fill:none}
+.zmap .axl{fill:#161412;font-size:27px;font-weight:800;letter-spacing:-.02em;paint-order:stroke;stroke:#f1ece1;stroke-width:12px;stroke-linejoin:round}.zmap .axl.ok{fill:#1a8a4a}.zmap .axl.hot{fill:#d2332a}
+.zmap .q{fill:#6b655c;font-size:19px;font-weight:800;letter-spacing:.14em}
+.zmap .note{fill:#8a8378;font-size:15.5px}
+.zmap .stamp{fill:#e5263d;font-size:50px;font-weight:800;letter-spacing:-.02em}
+.zmap .nm{fill:#161412;font-size:25px;font-weight:800;letter-spacing:-.025em}
+.zmap .sb{fill:#5d574f;font-size:16px;font-style:italic}
+.zmap .arr{fill:none;stroke:#d99a16;stroke-width:3.2;stroke-linecap:round}
+.zmap .nd{cursor:pointer;outline:none;transition:opacity .25s}
+.zmap .chip{transition:transform .25s cubic-bezier(.3,1.6,.5,1),stroke-width .2s;transform-box:fill-box;transform-origin:center}
+.zmap .nd:hover .chip,.zmap .nd:focus-visible .chip,.zmap .nd.on .chip{transform:scale(1.18)}
+.zmap .nd.on .chip{stroke:#d99a16;stroke-width:6}.zmap .nd:focus-visible .chip{stroke:#e5263d;stroke-width:6}
+.zmap .nd:hover .nm{text-decoration:underline;text-decoration-thickness:2px}
+.zmap.filter .nd:not(.keep){opacity:.2}.zmap.picked .arr.base{opacity:.22}
 /* Desktop: a thicker top bar and a louder follow card. */
 @media (min-width:900px){
   header{padding:18px 30px;gap:16px}
@@ -337,9 +382,17 @@ body[data-view="chat"] .nmini,body:not([data-view]) .nmini{bottom:150px}
     <div class="stage" id="stage"><div class="floor" aria-hidden="true"></div><div class="cards" id="cards" role="group" aria-label="What you are replacing"></div></div>
     <div class="truth" id="truth" aria-live="polite"></div>
     <div class="ideas" id="ideas"></div>
+    <button class="tomap" id="tomap" type="button">See the $0 map <span aria-hidden="true">&#8595;</span></button>
   </section>
   <div class="log" id="log" aria-live="polite"></div>
 </div>
+<section class="mapsec" id="mapsec" aria-labelledby="maph">
+  <div class="maphead"><div><h2 id="maph">The <s>$200</s> <b>$0</b> map.</h2><p>Left costs zip, right costs money. Top is the big three, bottom is open weights. Click any model to see the $0 way in.</p></div>
+    <div class="chips" id="mchips" role="group" aria-label="Filter the map"><button type="button" data-mf="all" aria-pressed="true">Everything</button><button type="button" data-mf="free">Only $0</button><button type="button" data-mf="google">Google</button><button type="button" data-mf="anthropic">Anthropic</button><button type="button" data-mf="openai">OpenAI</button><button type="button" data-mf="open">Open weights</button></div></div>
+  <div class="mapbox"><div class="mapinfo" id="mapinfo" aria-live="polite"></div>
+    <div class="mapscroll"><div id="map"></div></div></div>
+  <p class="mapnote"><span class="lg"><i></i> where the same job costs $0, our pick</span>Rows are ordered by score, not drawn to scale. Index: Artificial Analysis Intelligence Index. Prices: OpenRouter list price per 1M output tokens, 30 Nov 2026. Free tiers have rate limits. Logos belong to their owners.</p>
+</section>
 <div class="page" id="page" hidden></div>
 </main>
 
@@ -364,6 +417,7 @@ body[data-view="chat"] .nmini,body:not([data-view]) .nmini{bottom:150px}
 <div class="toast" id="toast" role="status"></div>
 <script src="/icons.js"></script>
 <script src="/data.js"></script>
+<script src="/map.js"></script>
 <script src="/avatar.js"></script>
 <script>
 /* ZIP.AI: pick what you are replacing, then chat with a free model through the keyless Pollinations API. */
@@ -392,7 +446,7 @@ function drawPick(){
   $("#ideas").innerHTML=pick.ideas.map(i=>`<button type="button">${esc(i)}</button>`).join("");
   $("#swapi").innerHTML=ICONS[pick.ico]; $("#swapt").textContent="Instead of "+pick.name;
 }
-$("#cards").addEventListener("click",e=>{const b=e.target.closest("[data-pick]"); if(!b||busy) return; pick=PICKS.find(p=>p.id===b.dataset.pick); drawPick(); });
+$("#cards").addEventListener("click",e=>{const b=e.target.closest("[data-pick]"); if(!b||busy) return; pick=PICKS.find(p=>p.id===b.dataset.pick); drawPick(); if(typeof zmap!=="undefined") mapPick(pick.id==="gpt"?"astra":pick.id); });
 $("#swap").addEventListener("click",()=>{ if(busy) return; pick=PICKS[(PICKS.indexOf(pick)+1)%PICKS.length]; drawPick(); if(history.length) note(`Now set up instead of ${pick.name}.`); });
 /* pointer tilt and glare on the cards */
 $("#stage").addEventListener("pointermove",e=>{ if(matchMedia("(prefers-reduced-motion:reduce)").matches||innerWidth<=760) return;
@@ -407,7 +461,7 @@ function md(src){const parts=src.split(/```/);let html="";
       else if(lines.every(l=>/^\s*\d+[.)]\s+/.test(l))) html+="<ol>"+lines.map(l=>"<li>"+inl(l.replace(/^\s*\d+[.)]\s+/,""))+"</li>").join("")+"</ol>";
       else html+="<p>"+lines.map(l=>inl(l.replace(/^#{1,6}\s+/,""))).join("<br>")+"</p>";}});
   return html;}
-function add(role,html,cls){ $("#hello").hidden=true; const w=document.createElement("div"); w.className="msg "+(role==="user"?"u":"a")+(cls?" "+cls:"");
+function add(role,html,cls){ $("#hello").hidden=true; $("#mapsec").hidden=true; const w=document.createElement("div"); w.className="msg "+(role==="user"?"u":"a")+(cls?" "+cls:"");
   const inner=document.createElement("div"); inner.innerHTML=`<div class="bub">${html}</div>`; w.appendChild(inner); $("#log").appendChild(w); $("#main").scrollTop=$("#main").scrollHeight; return inner; }
 function note(text){ const n=document.createElement("div"); n.className="meta"; n.style.justifyContent="center"; n.textContent=text; $("#log").appendChild(n); $("#main").scrollTop=$("#main").scrollHeight; }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -438,7 +492,7 @@ t.addEventListener("input",grow);
 t.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#form").requestSubmit();} });
 $("#form").addEventListener("submit",e=>{e.preventDefault();const v=t.value;if(busy||!v.trim())return;t.value="";grow();ask(v);});
 $("#ideas").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) ask(b.textContent);});
-$("#new").addEventListener("click",()=>{ if(busy) return; history=[]; $("#log").innerHTML=""; $("#hello").hidden=false; drawPick(); $("#main").scrollTop=0; });
+$("#new").addEventListener("click",()=>{ if(busy) return; history=[]; $("#log").innerHTML=""; $("#hello").hidden=false; $("#mapsec").hidden=false; drawPick(); $("#main").scrollTop=0; });
 /* Side reminder: slides in after a few seconds or the first real action, folds into a small avatar when closed. */
 const NLINES={chat:"Like paying $0? The next free tool drops on my X first.",repos:"I add new free repos every week. Follow so you see them first.",skills:"New skill packs land on my X before they land here.",llms:"When a paid model gets a free way in, I post it the same day.",build:"More $0 playbooks are coming. Follow so you do not miss them."};
 let nState="wait";
@@ -506,7 +560,7 @@ const VIEWS={
 };
 function drawTabs(r){$("#tabs").innerHTML=TABS.map(t=>`<a href="${href(t[0])}" data-go="${t[0]}"${t[0]===r?' aria-current="page"':""}>${t[1]}${t[0]==="repos"?`<sup>${REPOS.length}</sup>`:""}</a>`).join("");}
 function show(r){const chat=r==="chat"; drawTabs(r);
-  $("#chatcol").hidden=!chat; $("#foot").hidden=!chat; $("#new").hidden=!chat; $("#page").hidden=chat;
+  $("#chatcol").hidden=!chat; $("#mapsec").hidden=!chat||history.length>0; $("#foot").hidden=!chat; $("#new").hidden=!chat; $("#page").hidden=chat;
   document.querySelector(".glow").style.opacity=chat?1:.55;
   if(!chat){ $("#page").innerHTML=VIEWS[r](); countUp(); }
   document.title=chat?"ZIP.AI: free AI chat, repos, skills and models":TABS.find(t=>t[0]===r)[1]+" / ZIP.AI";
@@ -533,6 +587,35 @@ let toastT; function toast(m){const t=$("#toast");t.textContent=m;t.classList.ad
 function countUp(){ if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   document.querySelectorAll("[data-count]").forEach(el=>{const raw=el.dataset.count,n=+raw.replace(/[^0-9]/g,""); if(!n||raw[0]==="$") return; const t0=performance.now();
     (function f(t){const k=Math.min(1,(t-t0)/900),v=Math.round(n*(1-Math.pow(1-k,3))); el.textContent=fmt(v); if(k<1) requestAnimationFrame(f); else el.textContent=raw;})(t0);});}
+
+/* ---------- the $0 map ---------- */
+$("#map").innerHTML=mapSVG();
+const zmap=$("#map .zmap"); let mapSel=null;
+function mapInfo(id){ const p=MAP_PAID.find(n=>n[0]===id), f=MAP_FREE.find(n=>n[0]===id); let h;
+  if(p){ const t=MAP_FREE.find(n=>n[0]===p[8]), gap=(p[5]-t[3]);
+    h=`<div class="top">${ic(p[2])}<h3>${esc(p[1])}</h3></div>
+      <div class="nums"><div><b>$${p[4]}</b><span>per 1M output tokens ($${p[3]} in)</span></div><div><b>${p[5]}</b><span>intelligence index</span></div></div>
+      <div class="swapto"><small>THE $0 WAY, OUR PICK</small><b>${esc(t[1])}</b><p>${esc(t[6])} Index ${t[3]}${gap>0.05?`, ${gap.toFixed(1)} points lower: weaker on the hardest tasks.`:gap<-0.05?`, ${(-gap).toFixed(1)} points higher.`:": the same model, for $0."}</p></div>
+      <a class="cta" href="${t[7]}" target="_blank" rel="noopener">Open ${esc(t[1])} for $0</a>`; }
+  else if(f){ h=`<div class="top">${ic(f[2])}<h3>${esc(f[1])}</h3></div>
+      <div class="nums"><div><b class="ok">$0</b><span>${["in a browser chat","on a free API tier","on your own machine"][f[4]]}</span></div><div><b>${f[3]??"n/a"}</b><span>${f[3]?"intelligence index":"no index score listed"}</span></div></div>
+      <div class="say"><p>${esc(f[6])}</p></div><a class="cta" href="${f[7]}" target="_blank" rel="noopener">Open it for $0</a>`; }
+  else h=`<div class="top">${ic("cube")}<h3>Click a model</h3></div>
+      <div class="nums"><div><b><s>$40</s></b><span>top price per 1M output tokens</span></div><div><b class="ok">54.1</b><span>best index you get for $0</span></div></div>
+      <div class="say"><p>Pick a paid model to see what it costs and where the same job costs $0. Pick a green one to open it. The yellow arrows start at the three models from the cards above.</p></div><span></span>`;
+  $("#mapinfo").innerHTML=h; }
+function mapPick(id,scroll){ mapSel=id; zmap.querySelectorAll(".nd").forEach(n=>n.classList.toggle("on",n.dataset.id===id));
+  const p=MAP_PAID.find(n=>n[0]===id); zmap.classList.toggle("picked",!!p);
+  $("#marr").innerHTML=p?mapArrow(p[0],p[8]):"";
+  if(p){ const t=zmap.querySelector(`.nd[data-id="${p[8]}"]`); t&&t.classList.add("on"); }
+  mapInfo(id); if(scroll) $("#mapsec").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"}); }
+zmap.addEventListener("click",e=>{const n=e.target.closest(".nd"); if(n) mapPick(n.dataset.id);});
+zmap.addEventListener("keydown",e=>{const n=e.target.closest(".nd"); if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();mapPick(n.dataset.id);}});
+$("#mchips").addEventListener("click",e=>{const b=e.target.closest("[data-mf]"); if(!b) return; const f=b.dataset.mf;
+  document.querySelectorAll("#mchips button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  zmap.classList.toggle("filter",f!=="all"); zmap.querySelectorAll(".nd").forEach(n=>n.classList.toggle("keep",f==="free"?n.classList.contains("fr"):n.dataset.mk===f)); });
+$("#tomap").addEventListener("click",()=>mapPick(pick.id==="gpt"?"astra":pick.id,true));
+mapInfo(null);
 drawPick();
 current=here();show(current);
 </script>
