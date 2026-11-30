@@ -3,12 +3,12 @@
    Scores and prices: OpenRouter's public model list, 30 November 2026. Arrows are this site's picks, not a benchmark. */
 const MAP_PAID=[ /* id, name, icon, $in, $out, index, -, maker, pick (id in MAP_FREE), tile x, label side */
  ["fable","Claude Fable 5.2","claude",8,40,64.8,0,"anthropic","hchat",1195,"r"],
- ["astra","GPT-6.2 Astra","openai",8,40,62.2,0,"openai","hapi",1596,"l"],
- ["neon","Gemini 4 Neon","gemini",3,15,61.5,0,"google","hchat",1336,"l"],
+ ["astra","GPT-6.2 Astra","openai",8,40,62.2,0,"openai","hchat",1596,"l"],
+ ["neon","Gemini 4 Neon","gemini",3,15,61.5,0,"google","hapi",1336,"l"],
  ["opus","Claude Opus 5.5","claude",4,20,59.1,0,"anthropic","kimi",1440,"r"],
  ["sonnet","Claude Sonnet 5.5","claude",2,10,54.7,0,"anthropic","kimi",1195,"r"],
- ["terra","GPT-6.1 Terra","openai",1,5,51.4,0,"openai","hapi",1430,"r"],
- ["haiku","Claude Haiku 5.5","claude",0.1,0.5,36.5,0,"anthropic","kimi",1240,"r"],
+ ["terra","GPT-6.1 Terra","openai",1,5,51.4,0,"openai","kimi",1430,"r"],
+ ["haiku","Claude Haiku 5.5","claude",0.1,0.5,36.5,0,"anthropic","hy4",1240,"r"],
  ["luna","GPT-6 Luna","openai",0.1,0.5,27.9,0,"openai","hy4",1430,"r"]
 ];
 const MAP_FREE=[ /* id, label, icon, index or null, zone (0 chat, 1 free API, 2 run at home), -, what, url, short line, tile x (scored) or slot (unscored), label side */
@@ -41,16 +41,23 @@ const MAP_SLOT={},MAP_SIDE={},MAP_NAME={};
 MAP_PAID.forEach(n=>{MAP_SLOT[n[0]]=[n[9],mapY(n[5])];MAP_SIDE[n[0]]=n[10];MAP_NAME[n[0]]=n[1];});
 MAP_FREE.forEach(f=>{ if(f[3]){MAP_SLOT[f[0]]=[f[9],mapY(f[3])];MAP_SIDE[f[0]]=f[10];} else {const c=f[9]%MG.stripCols,r=Math.floor(f[9]/MG.stripCols);MAP_SLOT[f[0]]=[MG.ax+60+c*((MG.W-MG.ax-70)/MG.stripCols),MG.stripY+r*74];MAP_SIDE[f[0]]="s";} MAP_NAME[f[0]]=f[1]; });
 const mapPos=id=>MAP_SLOT[id];
-function mapArrow(a,b,cls){const [x1,y1]=mapPos(a),[x2,y2]=mapPos(b),sx=MAP_SIDE[a]==="l"?x1-44-MAP_NAME[a].length*11.6:x1-38,
-  ex=MAP_SIDE[b]==="r"?x2+46+MAP_NAME[b].length*11.4:x2+40,ey=MAP_SIDE[b]==="b"?y2-6:y2,dx=sx-ex,lift=30+dx*.07;
-  return `<path class="arr ${cls||""}" data-from="${a}" d="M${sx.toFixed(0)} ${y1.toFixed(0)}C${(sx-dx*.35).toFixed(0)} ${(y1-lift).toFixed(0)} ${(ex+dx*.3).toFixed(0)} ${(ey-lift*1.3).toFixed(0)} ${ex.toFixed(0)} ${(ey-8).toFixed(0)}" marker-end="url(#mah)"/>`;}
+const MAP_COL={hchat:"#2f6df6",hapi:"#8b5cf6",kimi:"#f08a00",hy4:"#12a15a"};
+/* Routes never cross: the top models run in level lanes and drop onto their target from above, the rest leave the pay zone level and bend once. */
+function mapArrow(a,b,cls){const [x1,y1]=mapPos(a),[x2,y2]=mapPos(b),r=v=>v.toFixed(0),edge=MG.zx[3]-6;
+  const sx=MAP_SIDE[a]==="l"?x1-46-MAP_NAME[a].length*11.6:x1-38, same=MAP_PAID.filter(n=>n[8]===b).sort((p,q)=>q[5]-p[5]).map(n=>n[0]), k=same.indexOf(a)-(same.length-1)/2;
+  let d;
+  if(a==="astra"){const top=mapY(64.8)-64,dx=x2-16; d=`M${x1} ${r(y1-36)}V${r(top+44)}Q${x1} ${r(top)} ${x1-44} ${r(top)}H${dx+44}Q${dx} ${r(top)} ${dx} ${r(top+44)}V${r(y2-42)}`;}
+  else if(b==="hchat"||b==="hapi"){const dx=x2+(b==="hchat"?14:4); d=`M${r(sx)} ${r(y1)}H${dx+56}Q${dx} ${r(y1)} ${dx} ${r(y1+56)}V${r(y2-42)}`;}
+  else {const ex=x2+48+MAP_NAME[b].length*11.4,ey=y2+k*13,w=edge-ex; d=`M${r(sx)} ${r(y1)}H${edge}C${r(edge-w*.5)} ${r(y1)} ${r(ex+w*.5)} ${r(ey)} ${r(ex+10)} ${r(ey)}`;}
+  return `<path class="arr ${cls||""}" data-from="${a}" data-to="${b}" style="--c:${MAP_COL[b]}" d="${d}" marker-end="url(#mah-${b})"/>`;}
 function mapTile(ico,x,y,s){const svg=ICONS[ico]||ICONS.cube,h=s/2,k=s*.58; return `<rect x="${x-h}" y="${y-h}" width="${s}" height="${s}" rx="${s*.3}" class="tile" filter="url(#msh)"/><svg x="${x-k/2}" y="${y-k/2}" width="${k}" height="${k}" viewBox="0 0 24 24" color="#161412">${svg.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</svg>`;}
 function mapNode(id,name,ico,zone,cls,aria){const [x,y]=mapPos(id),sd=MAP_SIDE[id],s=sd==="s"?46:58;
   const t=sd==="b"?`<text x="${x}" y="${y+54}" text-anchor="middle" class="nm">${name}</text>`:sd==="l"?`<text x="${x-42}" y="${y+7}" text-anchor="end" class="nm">${name}</text>`:`<text x="${x+(sd==="s"?34:42)}" y="${y+(sd==="s"?6:7)}" class="nm${sd==="s"?" sm":""}">${name}</text>`;
   const w=name.length*(sd==="s"?10:12)+16,hit=sd==="b"?[x-Math.max(w,s)/2,y-s/2,Math.max(w,s),s+34]:sd==="l"?[x-s/2-w-8,y-s/2,w+s+8,s]:[x-s/2,y-s/2,s+w+8,s];
-  return `<g class="nd ${cls}" tabindex="0" role="button" data-id="${id}" data-z="${zone}" aria-label="${aria}"><rect x="${hit[0].toFixed(0)}" y="${hit[1].toFixed(0)}" width="${hit[2].toFixed(0)}" height="${hit[3].toFixed(0)}" fill="#fff" fill-opacity="0"/><rect x="${x-s/2-6}" y="${y-s/2-6}" width="${s+12}" height="${s+12}" rx="${s*.3+5}" class="ring"/>${mapTile(ico,x,y,s)}${t}</g>`;}
+  const pk=MAP_PAID.find(n=>n[0]===id),col=pk?MAP_COL[pk[8]]:MAP_COL[id];
+  return `<g class="nd ${cls}${col?" wired":""}" tabindex="0" role="button" data-id="${id}" data-z="${zone}" aria-label="${aria}"${col?` style="--c:${col}"`:""}><rect x="${hit[0].toFixed(0)}" y="${hit[1].toFixed(0)}" width="${hit[2].toFixed(0)}" height="${hit[3].toFixed(0)}" fill="#fff" fill-opacity="0"/><rect x="${x-s/2-6}" y="${y-s/2-6}" width="${s+12}" height="${s+12}" rx="${s*.3+5}" class="ring"/>${mapTile(ico,x,y,s)}${t}</g>`;}
 function mapSVG(){const g=MG; let o=`<svg class="zmap" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Map of AI models: what it takes to get each one, and how it scores">
-<defs><marker id="mah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e8a016"/></marker>
+<defs>${Object.entries(MAP_COL).map(([k,c])=>`<marker id="mah-${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${c}"/></marker>`).join("")}
 <marker id="max" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#161412"/></marker>
 <filter id="msh" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3a2c14" flood-opacity=".15"/></filter>
 <linearGradient id="mpay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d3cd"/><stop offset="1" stop-color="#f6dfd8"/></linearGradient></defs>
@@ -73,17 +80,20 @@ const MAP_CSS=`.zmap{display:block;width:100%;height:auto;font-family:"Inter","B
 .zmap .zt{font-size:27px;font-weight:700}.zmap .ok{fill:#17834a}.zmap .hot{fill:#cf2f2f}
 .zmap .cap{fill:#8a8378;font-size:19px;font-weight:600}
 .zmap .tile{fill:#fff;stroke:#161412;stroke-opacity:.06;transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
-.zmap .ring{fill:none;stroke:#f0a818;stroke-width:0;opacity:0;transition:opacity .25s,stroke-width .25s}
+.zmap .ring{fill:none;stroke:var(--c,#f0a818);stroke-width:0;opacity:0;transition:opacity .25s,stroke-width .25s}
 .zmap .nm{fill:#161412;font-size:21px;font-weight:700;letter-spacing:-.01em}.zmap .nm.sm{font-size:18px;font-weight:600}
-.zmap .arr{pointer-events:none;fill:none;stroke:#e8a016;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 7.5;opacity:.85;transition:opacity .25s,stroke-width .25s}
+.zmap .arr{pointer-events:none;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 8;opacity:.75;transition:opacity .3s,stroke-width .3s}
 .zmap .nd{cursor:pointer;outline:none;transition:opacity .25s}
 .zmap .nd:hover .tile,.zmap .nd:focus-visible .tile,.zmap .nd.on .tile{transform:scale(1.12)}
 .zmap .nd:hover .ring,.zmap .nd:focus-visible .ring{opacity:.55;stroke-width:4}
-.zmap .nd.on .ring{opacity:1;stroke-width:5;filter:drop-shadow(0 0 9px #ffb21f)}
+.zmap .nd.on .ring{opacity:1;stroke-width:5;filter:drop-shadow(0 0 8px var(--c,#ffb21f))}
 .zmap .nd:hover .nm{text-decoration:underline;text-decoration-thickness:2px}
-.zmap.filter .nd:not(.keep){opacity:.2}.zmap.filter .arr{opacity:.12}
-.zmap.picked .arr.base,.zmap.hov .arr.base{opacity:.14}
-.zmap .arr.base.lit{opacity:1;stroke-width:4;filter:drop-shadow(0 0 5px #ffb21f)}
-.zmap #marr .arr{opacity:1;stroke-width:4.6;filter:drop-shadow(0 0 7px #ffb21f)}
+.zmap.filter .nd:not(.keep){opacity:.2}.zmap.filter .arr{opacity:.1}
+.zmap.picked .arr.base,.zmap.hov .arr.base{opacity:.12}
+.zmap .arr.base.lit,.zmap #marr .arr{opacity:1;stroke-width:5;stroke-dasharray:none;filter:drop-shadow(0 0 6px var(--c))}
+.zmap.all .arr.base{opacity:1;stroke-width:4.6;stroke-dasharray:14 9;filter:drop-shadow(0 0 5px var(--c))}
+.zmap.all .nd.wired .ring{opacity:1;stroke-width:5;filter:drop-shadow(0 0 9px var(--c))}
+.zmap.all .nd.wired .tile{transform:scale(1.08)}
+.zmap.all .nd:not(.wired){opacity:.42}
 @media (prefers-reduced-motion:no-preference){.zmap .arr{animation:mflow 1s linear infinite}.zmap .nd.on .ring{animation:mpulse 1.6s ease-in-out infinite}
-@keyframes mflow{to{stroke-dashoffset:-17}}@keyframes mpulse{50%{stroke-width:9;opacity:.55}}}`;
+@keyframes mflow{to{stroke-dashoffset:-18}}.zmap.all .arr.base{animation:mrun .7s linear infinite}@keyframes mrun{to{stroke-dashoffset:-23}}@keyframes mpulse{50%{stroke-width:9;opacity:.55}}}`;

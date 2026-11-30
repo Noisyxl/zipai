@@ -336,20 +336,29 @@ body[data-view="chat"] .nmini,body:not([data-view]) .nmini{bottom:150px}
 .zmap .zt{font-size:27px;font-weight:700}.zmap .ok{fill:#17834a}.zmap .hot{fill:#cf2f2f}
 .zmap .cap{fill:#8a8378;font-size:19px;font-weight:600}
 .zmap .tile{fill:#fff;stroke:#161412;stroke-opacity:.06;transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
-.zmap .ring{fill:none;stroke:#f0a818;stroke-width:0;opacity:0;transition:opacity .25s,stroke-width .25s}
+.zmap .ring{fill:none;stroke:var(--c,#f0a818);stroke-width:0;opacity:0;transition:opacity .25s,stroke-width .25s}
 .zmap .nm{fill:#161412;font-size:21px;font-weight:700;letter-spacing:-.01em}.zmap .nm.sm{font-size:18px;font-weight:600}
-.zmap .arr{pointer-events:none;fill:none;stroke:#e8a016;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 7.5;opacity:.85;transition:opacity .25s,stroke-width .25s}
+.zmap .arr{pointer-events:none;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 8;opacity:.75;transition:opacity .3s,stroke-width .3s}
 .zmap .nd{cursor:pointer;outline:none;transition:opacity .25s}
 .zmap .nd:hover .tile,.zmap .nd:focus-visible .tile,.zmap .nd.on .tile{transform:scale(1.12)}
 .zmap .nd:hover .ring,.zmap .nd:focus-visible .ring{opacity:.55;stroke-width:4}
-.zmap .nd.on .ring{opacity:1;stroke-width:5;filter:drop-shadow(0 0 9px #ffb21f)}
+.zmap .nd.on .ring{opacity:1;stroke-width:5;filter:drop-shadow(0 0 8px var(--c,#ffb21f))}
 .zmap .nd:hover .nm{text-decoration:underline;text-decoration-thickness:2px}
-.zmap.filter .nd:not(.keep){opacity:.2}.zmap.filter .arr{opacity:.12}
-.zmap.picked .arr.base,.zmap.hov .arr.base{opacity:.14}
-.zmap .arr.base.lit{opacity:1;stroke-width:4;filter:drop-shadow(0 0 5px #ffb21f)}
-.zmap #marr .arr{opacity:1;stroke-width:4.6;filter:drop-shadow(0 0 7px #ffb21f)}
+.zmap.filter .nd:not(.keep){opacity:.2}.zmap.filter .arr{opacity:.1}
+.zmap.picked .arr.base,.zmap.hov .arr.base{opacity:.12}
+.zmap .arr.base.lit,.zmap #marr .arr{opacity:1;stroke-width:5;stroke-dasharray:none;filter:drop-shadow(0 0 6px var(--c))}
+.zmap.all .arr.base{opacity:1;stroke-width:4.6;stroke-dasharray:14 9;filter:drop-shadow(0 0 5px var(--c))}
+.zmap.all .nd.wired .ring{opacity:1;stroke-width:5;filter:drop-shadow(0 0 9px var(--c))}
+.zmap.all .nd.wired .tile{transform:scale(1.08)}
+.zmap.all .nd:not(.wired){opacity:.42}
 @media (prefers-reduced-motion:no-preference){.zmap .arr{animation:mflow 1s linear infinite}.zmap .nd.on .ring{animation:mpulse 1.6s ease-in-out infinite}
-@keyframes mflow{to{stroke-dashoffset:-17}}@keyframes mpulse{50%{stroke-width:9;opacity:.55}}}
+@keyframes mflow{to{stroke-dashoffset:-18}}.zmap.all .arr.base{animation:mrun .7s linear infinite}@keyframes mrun{to{stroke-dashoffset:-23}}@keyframes mpulse{50%{stroke-width:9;opacity:.55}}}
+.mapscroll{position:relative}
+.lightup{position:absolute;right:26px;top:24px;z-index:2;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 24px;font:800 19px var(--display);letter-spacing:-.01em;color:#fff;background:#161412;cursor:pointer;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transition:transform .2s}
+.lightup:hover{transform:translateY(-2px)}
+.lightup i{width:12px;height:12px;border-radius:50%;background:#8a8378;transition:.3s}
+.lightup[aria-pressed="true"]{background:linear-gradient(100deg,#2f6df6,#8b5cf6 45%,#f08a00 80%,#12a15a)}
+.lightup[aria-pressed="true"] i{background:#fff;box-shadow:0 0 12px 3px #fff}
 /* Desktop: a thicker top bar and a louder follow card. */
 @media (min-width:900px){
   header{padding:18px 30px;gap:16px}
@@ -394,13 +403,13 @@ body[data-view="chat"] .nmini,body:not([data-view]) .nmini{bottom:150px}
   <div class="log" id="log" aria-live="polite"></div>
 </div>
 <section class="mapsec" id="mapsec" aria-labelledby="maph" hidden>
-  <div class="mapscroll"><div id="map"></div></div>
+  <div class="mapscroll"><button class="lightup" id="lightup" type="button" aria-pressed="false"><i></i><span>Light it all up</span></button><div id="map"></div></div>
   <aside class="mapside">
     <h2 id="maph">Paid on the right. <b>$0</b> on the left.</h2>
-    <p class="lead">Every arrow starts at a model people pay for and lands where the same job costs $0. Higher is smarter. Click any logo.</p>
+    <p class="lead">Every line starts at a model people pay for and lands where the same job costs $0. Higher is smarter. Click a logo, or light it all up.</p>
     <div class="chips" id="mchips" role="group" aria-label="Filter the map"><button type="button" data-mf="all" aria-pressed="true">Everything</button><button type="button" data-mf="free">Only $0</button><button type="button" data-mf="0">Open a chat</button><button type="button" data-mf="1">Free API key</button><button type="button" data-mf="2">Run at home</button><button type="button" data-mf="3">Paid</button></div>
     <div class="mapinfo" id="mapinfo" aria-live="polite"></div>
-    <p class="mapnote"><span class="lg"><i></i> where the same job costs $0, our pick</span>Models in the chart sit at their Artificial Analysis index. The row under the axis has no public scores, so it is not ranked. Prices: OpenRouter list price per 1M output tokens, 30 Nov 2026. Free tiers have rate limits. Logos belong to their owners.</p>
+    <p class="mapnote"><span class="lg"><i></i> each colour is one free destination, our pick</span>Models in the chart sit at their Artificial Analysis index. The row under the axis has no public scores, so it is not ranked. Prices: OpenRouter list price per 1M output tokens, 30 Nov 2026. Free tiers have rate limits. Logos belong to their owners.</p>
   </aside>
 </section>
 <div class="page" id="page" hidden></div>
@@ -612,9 +621,9 @@ function mapInfo(id){ const p=MAP_PAID.find(n=>n[0]===id), f=MAP_FREE.find(n=>n[
       <div class="say"><p>${esc(f[6])}</p></div><a class="cta" href="${f[7]}" target="_blank" rel="noopener">Open it for $0</a>`; }
   else h=`<div class="top">${ic("cube")}<h3>Click a model</h3></div>
       <div class="nums"><div><b><s>$40</s></b><span>top price per 1M output tokens</span></div><div><b class="ok">54.1</b><span>best index you get for $0</span></div></div>
-      <div class="say"><p>Pick a paid model to see what it costs and where the same job costs $0. Pick a green one to open it. Each yellow arrow starts at a paid model and lands on our free pick for it.</p></div><span></span>`;
+      <div class="say"><p>Pick a paid model to see what it costs and where the same job costs $0. Pick a green one to open it. Each line starts at a paid model and lands on our free pick for it.</p></div><span></span>`;
   $("#mapinfo").innerHTML=h; }
-function mapPick(id,scroll){ mapSel=id; zmap.querySelectorAll(".nd").forEach(n=>n.classList.toggle("on",n.dataset.id===id));
+function mapPick(id,scroll){ mapSel=id; if(zmap.classList.contains("all")){zmap.classList.remove("all");const lb=$("#lightup");lb.setAttribute("aria-pressed","false");lb.querySelector("span").textContent="Light it all up";} zmap.querySelectorAll(".nd").forEach(n=>n.classList.toggle("on",n.dataset.id===id));
   const p=MAP_PAID.find(n=>n[0]===id); zmap.classList.toggle("picked",!!p);
   $("#marr").innerHTML=p?mapArrow(p[0],p[8]):"";
   if(p){ const t=zmap.querySelector(`.nd[data-id="${p[8]}"]`); t&&t.classList.add("on"); }
@@ -627,6 +636,7 @@ $("#mchips").addEventListener("click",e=>{const b=e.target.closest("[data-mf]");
 $("#tomap").addEventListener("click",()=>{go("map");mapPick(pick.id==="gpt"?"astra":pick.id);});
 zmap.addEventListener("pointerover",e=>{const n=e.target.closest(".nd"); zmap.querySelectorAll(".arr.base").forEach(a=>a.classList.toggle("lit",!!n&&(a.dataset.from===n.dataset.id||MAP_ARROWS.some(x=>x[0]===a.dataset.from&&x[1]===n.dataset.id)))); zmap.classList.toggle("hov",!!n&&!!zmap.querySelector(".arr.base.lit"));});
 zmap.addEventListener("pointerleave",()=>{zmap.classList.remove("hov");zmap.querySelectorAll(".arr.lit").forEach(a=>a.classList.remove("lit"));});
+$("#lightup").addEventListener("click",e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true"; b.setAttribute("aria-pressed",on); b.querySelector("span").textContent=on?"Lights off":"Light it all up"; if(on){mapSel=null;zmap.classList.remove("picked","hov");$("#marr").innerHTML="";zmap.querySelectorAll(".nd.on").forEach(n=>n.classList.remove("on"));mapInfo(null);} zmap.classList.toggle("all",on);});
 mapInfo(null);
 drawPick();
 current=here();show(current);
