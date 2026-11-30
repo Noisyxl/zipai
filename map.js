@@ -69,19 +69,17 @@ function mapSVG(){const g=MG,Z=g.zones; let o=`<svg class="zmap" viewBox="0 0 ${
 <defs><marker id="mah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d99a16"/></marker>
 <marker id="max" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#161412"/></marker>
 <filter id="msh" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3a2c14" flood-opacity=".16"/></filter></defs>
-<rect x="${Z[3].x-22}" y="${g.y0-78}" width="${Z[3].w+44}" height="${g.xb-g.y0+78}" rx="26" class="paidbg"/>
+<rect x="${Z[3].x-22}" y="${g.y0-78}" width="${Z[3].w+44}" height="${g.bandY-g.y0+40}" rx="26" class="paidbg"/>
 <rect x="${g.ax+14}" y="${g.bandY-26}" width="${Z[2].x+Z[2].w-g.ax-6}" height="${g.xb-g.bandY+10}" rx="26" class="freebg"/>`;
  for(const t of [20,30,40,50,60]) o+=`<path d="M${g.ax} ${mapY(t)}H${g.W-30}" class="grid"/><text x="${g.ax-16}" y="${mapY(t)+6}" text-anchor="end" class="tick">${t}</text>`;
- [1,2,3].forEach(i=>o+=`<path d="M${Z[i].x-10-(i===3?20:0)} ${g.y0-60}V${g.xb}" class="grid v"/>`);
+ [1,2].forEach(i=>o+=`<path d="M${Z[i].x-10} ${g.y0-60}V${g.xb}" class="grid v"/>`);
  o+=`<path d="M${g.ax} ${g.xb}V${g.y0-70}" class="axis" marker-end="url(#max)"/><path d="M${g.ax} ${g.xb}H${g.W-24}" class="axis" marker-end="url(#max)"/>
 <text transform="translate(52 ${(g.y0+g.y1)/2}) rotate(-90)" text-anchor="middle" class="axl">how smart it really is &#8594;</text>
 <text x="${(g.ax+g.W)/2}" y="${g.H-18}" text-anchor="middle" class="axl">what it takes to get it &#8594;</text>
 <text x="${g.ax+30}" y="${g.y0-44}" class="cap">free and smart. start here</text>
 <text x="${Z[3].x+Z[3].w+4}" y="${g.y0-44}" text-anchor="end" class="cap hot">the $200 crowd</text>
 <text x="${g.ax+40}" y="${g.bandY+10}" class="cap ok">also $0. no public score yet, so no ranking</text>
-<text x="${Z[3].x+Z[3].w/2}" y="${g.bandY+110}" text-anchor="middle" class="big">$200</text><path d="M${Z[3].x+Z[3].w/2-130} ${g.bandY+82}H${Z[3].x+Z[3].w/2+130}" class="strike"/>
-<text x="${Z[3].x+Z[3].w/2}" y="${g.bandY+158}" text-anchor="middle" class="cap">a month for the top plans</text>
-<g transform="rotate(-8 ${Z[3].x+Z[3].w/2} ${g.bandY+300})"><rect x="${Z[3].x+Z[3].w/2-130}" y="${g.bandY+248}" width="260" height="104" rx="16" class="st1"/><rect x="${Z[3].x+Z[3].w/2-119}" y="${g.bandY+259}" width="238" height="82" rx="9" class="st2"/><text x="${Z[3].x+Z[3].w/2}" y="${g.bandY+322}" text-anchor="middle" class="stamp">ZIP.AI</text></g>`;
+`;
  Z.forEach((z,i)=>o+=`<text x="${z.x+z.w/2}" y="${g.xb+40}" text-anchor="middle" class="zt${i===3?" hot":" ok"}">${z.t}</text>`);
  o+=`<g class="arrs">${MAP_ARROWS.map(a=>mapArrow(a[0],a[1],"base")).join("")}</g><g id="marr"></g>`;
  for(const n of MAP_PAID) o+=mapNode(n[0],n[1],n[2],3,`$${n[4]} / 1M out &#183; ${n[5]}`,"pd",`${n[1]}, $${n[4]} per million output tokens, index ${n[5]}`);
